@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: go-todo-web
+    runtime: go
+    buildCommand: go build -o app .
+    startCommand: ./app
+    plan: free

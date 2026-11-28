@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Go Task Manager</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: #f3f5f9; color: #202938; }
+    main { max-width: 680px; margin: 55px auto; padding: 0 18px; }
+    .panel { background: white; border-radius: 16px; padding: 28px; box-shadow: 0 8px 28px #18243a12; }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    .sub { color: #687386; margin: 0 0 24px; }
+    form.add { display: flex; gap: 10px; margin-bottom: 22px; }
+    input { flex: 1; min-width: 0; padding: 13px; border: 1px solid #d6dce5; border-radius: 9px; font-size: 15px; }
+    button { border: 0; border-radius: 9px; padding: 11px 14px; cursor: pointer; font-weight: 600; }
+    .add button { background: #2563eb; color: white; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { display: flex; align-items: center; gap: 10px; padding: 13px 0; border-top: 1px solid #edf0f4; }
+    li span { flex: 1; overflow-wrap: anywhere; }
+    .done { color: #8993a3; text-decoration: line-through; }
+    .small { background: #e9efff; color: #2454bd; }
+    .delete { background: #fff0f0; color: #c03939; }
+    .empty { color: #8993a3; padding: 18px 0; text-align: center; }
+    footer { color: #8993a3; font-size: 12px; text-align: center; margin-top: 18px; }
+    @media (max-width: 480px) { .panel { padding: 20px; } h1 { font-size: 24px; } }
+  </style>
+</head>
+<body>
+<main>
+  <section class="panel">
+    <h1>Go Task Manager</h1>
+    <p class="sub">Aplikasi daftar tugas sederhana dengan Golang.</p>
+    <form class="add" action="/add" method="POST">
+      <input name="name" placeholder="Tulis tugas baru..." required maxlength="120">
+      <button type="submit">Tambah</button>
+    </form>
+    <ul>
+      {{if .}}
+        {{range .}}
+        <li>
+          <span class="{{if .Done}}done{{end}}">{{.Name}}</span>
+          <form action="/toggle" method="POST">
+            <input type="hidden" name="id" value="{{.ID}}">
+            <button class="small" type="submit">{{if .Done}}Batal{{else}}Selesai{{end}}</button>
+          </form>
+          <form action="/delete" method="POST">
+            <input type="hidden" name="id" value="{{.ID}}">
+            <button class="delete" type="submit">Hapus</button>
+          </form>
+        </li>
+        {{end}}
+      {{else}}
+        <li class="empty">Belum ada tugas. Tambahkan tugas pertamamu!</li>
+      {{end}}
+    </ul>
+  </section>
+  <footer>Dibuat menggunakan Go standard library • Data tersimpan sementara selama server aktif</footer>
+</main>
+</body>
+</html>
